@@ -1,0 +1,128 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "feedUrl": "=https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwx6n_4OcLgzAGdty0RWCoA"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        0
+      ],
+      "id": "8cb351a1-734b-4088-982a-b261fa8d2281",
+      "name": "RSS Feed Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_HOST_IP/make-shorts",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.link }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        -16
+      ],
+      "id": "8c78529f-a550-47af-b0ac-8ed7bf083ff4",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "29635e2d-94ec-4018-b332-1644b7d6c5c1",
+              "leftValue": "={{ $json.link }}",
+              "rightValue": "/shorts/",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "f2b2418d-c231-4920-a525-3b7977b2a258",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "티저",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "0fb548d8-4d5f-452f-bfe7-7e418efadca4",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "RSS Feed Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7974d882-e524-4352-8f9d-ca977dc97df3",
+  "meta": {
+    "instanceId": "51de45e7d4e52dacb43507c4c046577b15f917ceba486bf409572ac0c35b8526"
+  },
+  "nodeGroups": [],
+  "id": "czUxU8i89Igjd9aS",
+  "tags": []
+}
